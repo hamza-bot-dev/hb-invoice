@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:"$Sreact.suspense"
+3:I[4519,["/hb-invoice/_next/static/chunks/ff1a16fafef87110.js","/hb-invoice/_next/static/chunks/f96041273a9f0d1e.js","/hb-invoice/_next/static/chunks/d7a89ac5c5c221a2.js"],"NewInvoiceForm",1]
+4:I[97367,["/hb-invoice/_next/static/chunks/ff1a16fafef87110.js","/hb-invoice/_next/static/chunks/b71c1cfea9076b4b.js"],"OutletBoundary"]
+0:{"buildId":"bIAilRDNllvc699lLi8A-","rsc":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen overflow-y-auto h-full flex items-center md:flex-row flex-col-reverse","children":["$","$2",null,{"children":["$","$L3",null,{}]}]}],[["$","script","script-0",{"src":"/hb-invoice/_next/static/chunks/ff1a16fafef87110.js","async":true}],["$","script","script-1",{"src":"/hb-invoice/_next/static/chunks/f96041273a9f0d1e.js","async":true}],["$","script","script-2",{"src":"/hb-invoice/_next/static/chunks/d7a89ac5c5c221a2.js","async":true}]],["$","$L4",null,{"children":["$","$2",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null
