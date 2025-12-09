@@ -1,0 +1,40 @@
+name: Build and Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        # Use legacy peer deps to avoid peer dependency conflicts seen locally
+        run: npm install --legacy-peer-deps
+
+      - name: Build (static export controlled by next.config.js)
+        env:
+          # If serving from https://<user>.github.io/hb-invoice, set this to "/hb-invoice"
+          NEXT_PUBLIC_BASE_PATH: "/hb-invoice"
+        run: npm run build
+
+      - name: Copy .next to out (for peaceiris action compatibility)
+        # The peaceiris action expects a folder with static files. Next.js's `output: 'export'` creates `out/`.
+        run: |
+          if [ -d out ]; then echo "out/ exists"; else echo "Expected out/ but it was not generated"; fi
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          publish_dir: ./out
+          publish_branch: gh-pages
+          github_token: ${{ secrets.GITHUB_TOKEN }}

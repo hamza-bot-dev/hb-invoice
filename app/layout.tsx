@@ -3,6 +3,18 @@ import "./globals.css";
 import { GeistSans } from "geist/font/sans";
 import Script from "next/script";
 
+// Guard building Metadata when NEXT_PUBLIC_URL isn't provided (static export on CI/GitHub Actions).
+const metadataBaseUrl = process.env.NEXT_PUBLIC_URL
+  ? // Ensure it's a valid URL before constructing
+    (() => {
+      try {
+        return new URL(process.env.NEXT_PUBLIC_URL!);
+      } catch (e) {
+        return undefined;
+      }
+    })()
+  : undefined;
+
 export const viewport: Viewport = {
   themeColor: "#f97316",
   width: "device-width",
@@ -10,7 +22,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_URL!),
+  // Only set metadataBase when we have a valid URL (avoid `new URL(undefined)` during build)
+  ...(metadataBaseUrl ? { metadataBase: metadataBaseUrl } : {}),
   alternates: {
     canonical: "/",
     languages: {
@@ -34,7 +47,8 @@ export const metadata: Metadata = {
       "Free Invoice Generator: Create & Send Professional Invoices in Minutes",
     description:
       "Get paid on time with our free invoice maker. Create professional invoices & get them to clients instantly.",
-    url: process.env.NEXT_PUBLIC_URL,
+    // Only set url when NEXT_PUBLIC_URL is defined to avoid invalid URL errors during static export
+    url: process.env.NEXT_PUBLIC_URL ?? undefined,
     type: "website",
     images: "/og-image.jpeg",
     siteName: "Invoice Generator",
